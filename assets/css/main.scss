@@ -5,247 +5,280 @@ search: false
 
 @charset "utf-8";
 
+/* ------------------------------------------------------------------
+   Design tokens — same palette and type as the CV (cv.pdf)
+   ------------------------------------------------------------------ */
+$cv-ink:    #20242C;
+$cv-pine:   #125C58;   // point color
+$cv-sand:   #C48C40;   // award highlight
+$cv-muted:  #767A82;
+$cv-hair:   #D2D6DA;
+
+// Minimal Mistakes variables (must come before the imports)
+$sans-serif: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+$global-font-family: $sans-serif;
+$header-font-family: $sans-serif;
+$link-color: $cv-pine;
+$link-color-hover: mix(#000, $cv-pine, 25%);
+$link-color-visited: $cv-pine;
+$primary-color: $cv-pine;
+$text-color: $cv-ink;
+$muted-text-color: $cv-muted;
+$footer-background-color: $cv-ink;
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
-@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
-#news{
-  width: 100%;
-}
-
-.news-list {
-  max-height: 300px; 
-  overflow-y: auto;  
-  padding-left: 0;
-  margin: 0;
-  list-style-type: none;
-}
-
-.news-item {
-  margin-bottom: 0.8em;
-}
-
-.news-date {
-  font-size: 0.9rem;
-  min-width: 120px;
-  font-weight: bold;
-  margin-right: 40px;   
-  flex-shrink: 0;
-  white-space: nowrap;
-
-  color: #336699;
-  background: #f6f6f6;
-  border-radius: 3px;
-  padding: 2px 10px;
-}
-
-.news-title {
-  font-size: 0.9rem;
-  white-space: normal;
-  word-break: break-word;
-  display: block;
-  text-indent: 0;
-}
-
-
-
-.section {
-    width: 85%;
-    margin-top: 0;
-    margin-bottom: 45px;
-    padding-top: 0;
-    padding-bottom: 0;
-}
-
-.section_title {
-    font-family: 'Kantumruy Pro', sans-serif;
-    font-size: 30px;
-    margin-top: 0;
-    margin-bottom: 18px;
-    padding-top: 0;
-    padding-bottom: 0;
-}
-.my_paper{
-    font-family: 'Kantumruy Pro', sans-serif;
-    font-size:  14px;
-}
-.journal {
-    // color:rgba(22, 99, 62, 1);
-    // color: #F49F1C;
-}
-.conference {
-    // color: rgba(30, 85, 163, 1);
-    // color: #030E4F;
-}
-.row {
-    display: table;
-    clear: both;
-    margin-top: 1em;
-    width: 100%
-}
-.column {
-    float: left;
-}
-.left {
-    width: 10%;
-    font-weight: 700;
-    padding-top: 2px;
-    font-size: 16px;
-}
-.right {
-    width: 90%;
-}
-.right > p {  margin-top: 0.0em; margin-bottom: 0em; }
-
-p.title{
-    font-family: 'Kantumruy Pro', sans-serif;
-    font-weight: 900;
-    color: (67, 124, 227, 1);
-    font-size: 20px;
-}
-p.venue{
-    color: rgba(50, 105, 203, 1);
-    //color: #00274c;
-}
-p.award{
-    // color:rgba(22, 99, 62, 1);
-    color: rgba(255, 203, 5, 1);
-    // color: #fcc729;
-}
-
-hr.sep {
-    border: 0.5px solid rgba(130, 130, 130, 0.5);
-    border-radius: 1px;
-    padding: 0px;
-    margin: 0px;  
-    width: 100%;
-}
-
-.masthead {
-    font-weight: 500;
-    background: #FFFFFF;  // set a color to hide content that may appear below masthead
-    font-size: 18px;
-    color: rgba(0, 0, 0, 1);
-    position: fixed;
-    top: 0;
-    // border-bottom: 1.5px solid #f2f3f3;
-    border-bottom: 1px solid rgba(130, 130, 130, 0.5);
-    -webkit-animation: intro 0.3s both;
-    animation: intro 0.3s both;
-    -webkit-animation-delay: 0.15s;
-    animation-delay: 0.15s;
-    z-index: 20;
-    width: 100%;
-    height: 60px; // need a magic number here which may break in different viewports
-    margin-top:-18px;
-}
-.greedy-nav{
-    background: #FFFFFF;  // set a color to hide content that may appear below masthead
-    font-weight: 500;
-    color: rgba(0, 0, 0, 1);
-    // color: rgba(250, 250, 250, 1);
-}
-/* hover 밑줄 색을 사이트에서 쓰는 파란색으로 */
-.greedy-nav .visible-links a::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 4px;
-    width: 100%;
-    transform: scaleX(0);
-    transform-origin: left;
-    background: #3b82f6;   /* 파란색 */
-    transition: transform 0.2s ease-in-out;
-}
-.greedy-nav a{
-    background: #FFFFFF;
-    color: rgba(0, 0, 0, 1);
-}
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
 body {
-    padding: 85px 0 0;
-    margin: 0px;
-    line-height: 1.5;
-    // color: rgba(70, 70, 70, 1);
-    //color: rgba(255, 203, 5, 1);
-}
-.section a{
-    //color: rgba(20, 75, 153, 1);
-}
-a{
-    //color: rgba(20, 75, 153, 1);
-    // color: rgba(30, 85, 163, 1);
+  padding: 85px 0 0;
+  margin: 0;
+  line-height: 1.5;
+  color: $cv-ink;
 }
 
-#pub{
-    width: 100%;
+a,
+a:visited { color: $cv-pine; text-decoration: none; }
+a:hover   { color: mix(#000, $cv-pine, 25%); text-decoration: underline; }
+
+/* ------------------------------------------------------------------
+   Masthead (top navigation)
+   ------------------------------------------------------------------ */
+.masthead {
+  position: fixed;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  height: 60px;
+  margin-top: -18px;
+  background: #fff;
+  border-bottom: 1px solid $cv-hair;
+  font-weight: 500;
+  font-size: 17px;
+  -webkit-animation: intro 0.3s both;
+  animation: intro 0.3s both;
+  -webkit-animation-delay: 0.15s;
+  animation-delay: 0.15s;
+}
+.greedy-nav,
+.greedy-nav a { background: #fff; color: $cv-ink; }
+.greedy-nav .visible-links a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: $cv-pine;
+  transition: transform 0.2s ease-in-out;
 }
 
-.section > p{
-    font-family: 'Kantumruy Pro', sans-serif;
-    font-size: 20px;
-    text-align: justify;
-    margin-top: 0em; 
-    margin-bottom: 0em; 
-}
-p.major{ margin-top: 0.5em}
-p.minor{ margin-left: 1em}
-#bio{
-    margin-top: -60px;
-}
+/* ------------------------------------------------------------------
+   Sidebar profile
+   ------------------------------------------------------------------ */
 .author__avatar img {
-    max-width: 150px;
-    border-radius: 0%;
-    border-width: 00px;
-    border-color: #000000 // #337def; // ;
+  max-width: 150px;
+  border-radius: 0;
+  border-width: 0;
+}
+.author__name { color: $cv-ink; font-weight: 700; }
+.author__bio  { color: $cv-muted; }
+.author__urls a,
+.author__urls a:visited { color: $cv-ink; }
+.author__urls a:hover   { color: $cv-pine; }
+.author__urls .fas,
+.author__urls .fab { color: $cv-pine; }
+
+/* ------------------------------------------------------------------
+   Sections — heading with a short bar on the left (as in the CV)
+   ------------------------------------------------------------------ */
+.page__content .section {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 0 44px;
+  font-size: 16px;
+}
+#bio { margin-top: -40px; }
+
+.page__content .section_title {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 0 0 0 14px;
+  border: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: $cv-ink;
+  line-height: 1.25;
+}
+.page__content .section_title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  width: 4px;
+  height: 1em;
+  background: $cv-pine;
 }
 
-
-
-@media screen and (max-width:1023px) {
-    .my_paper{
-        font-family:  'Kantumruy Pro', sans-serif;
-        font-size:  14px;
-    }
-    .left {
-        width: 10%;
-        font-weight: 900;
-        padding-top: 2px;
-        font-size: 14px;
-    }
-    p.title{
-        font-weight: 900;
-        color: (67, 124, 227, 0.96);
-        font-size: 20px;
-    }
-    .section > p{
-        font-size: 18px;
-        text-align: justify;
-        margin-top: 0em; 
-        margin-bottom: 0em; 
-    }
-
-    .paper-buttons {
-      margin-top: 5px }
-    .button {
-      display: inline-block;
-      height: 25px;
-      padding: 0 25px;
-      font-weight: 100;
-      line-height: 25px;
-      text-transform: none; }
+.section p { margin: 0; }
+.bio-text { font-size: 17px; line-height: 1.65; }
+.interests { margin-top: 14px !important; font-size: 16px; }
+.interests .label {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $cv-pine;
 }
-@media screen and (max-width:768px) {
-    .section{
-        width: 100%;
-    }
+.interests .slash { color: $cv-muted; margin: 0 6px; }
+
+/* ------------------------------------------------------------------
+   CV entries (education, projects, teaching)
+   ------------------------------------------------------------------ */
+.cv-entry { margin-bottom: 16px; }
+.cv-head,
+.cv-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
 }
-@media screen and (max-width:576px) {
-    .left {
-        width: 100%;
-    }
-    .right {
-        margin-top: -20px;
-        width: 100%;
-    }
+.cv-title { font-weight: 700; line-height: 1.35; }
+.cv-org   { font-style: italic; font-size: 15px; }
+.cv-date  {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: $cv-muted;
+  white-space: nowrap;
+}
+.cv-items {
+  margin: 4px 0 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.cv-items li { position: relative; margin: 2px 0; padding-left: 14px; }
+.cv-items li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  background: $cv-pine;
+}
+
+.award-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+.award-row em { font-size: 15px; margin-left: 6px; }
+
+/* ------------------------------------------------------------------
+   News
+   ------------------------------------------------------------------ */
+.news-list {
+  max-height: 300px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.news-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+.news-date {
+  flex-shrink: 0;
+  min-width: 110px;
+  padding: 2px 10px;
+  border-left: 3px solid $cv-pine;
+  background: #f3f6f6;
+  font-size: 13px;
+  font-weight: 700;
+  color: $cv-pine;
+  white-space: nowrap;
+}
+.news-title { word-break: break-word; }
+
+/* ------------------------------------------------------------------
+   Publications — group headings with a hairline, each paper
+   marked by a thin bar on its left
+   ------------------------------------------------------------------ */
+.pub-legend { font-size: 13px; color: $cv-muted; margin-bottom: 6px !important; }
+
+.page__content .pub-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 12px;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $cv-pine;
+}
+.page__content .pub-group::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: $cv-hair;
+}
+
+.pub {
+  margin: 0 0 14px;
+  padding: 1px 0 1px 12px;
+  border-left: 2px solid $cv-hair;
+  transition: border-color 0.15s;
+}
+.pub:hover { border-left-color: $cv-pine; }
+.pub-title   { font-weight: 700; line-height: 1.35; }
+.pub-authors { font-size: 15px; margin-top: 2px !important; }
+.pub-venue   { font-size: 14px; font-style: italic; color: $cv-pine; margin-top: 1px !important; }
+.pub-status  { font-style: italic; }
+.badge-award {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $cv-sand;
+}
+.pub-links { margin-top: 3px !important; }
+.pub-links a {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 8px;
+  border: 1px solid $cv-pine;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 20px;
+}
+.pub-links a:hover { background: $cv-pine; color: #fff; text-decoration: none; }
+
+/* ------------------------------------------------------------------
+   Small screens
+   ------------------------------------------------------------------ */
+@media screen and (max-width: 600px) {
+  .cv-head,
+  .cv-sub,
+  .award-row { flex-direction: column; gap: 0; }
+  .news-item { flex-direction: column; gap: 4px; }
+  .bio-text  { font-size: 16px; }
 }

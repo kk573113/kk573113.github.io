@@ -1,0 +1,58 @@
+# Publications shown on the home page, grouped like the CV.
+# Fields: title, authors (HTML allowed; wrap your own name in <strong>), venue,
+#         status (optional, e.g. "accepted", "under review"), award (optional),
+#         links (optional list of {label, url}).
+# Newest first within each group.
+
+- group: International Journals and Conferences
+  items:
+    - title: "PLAF: Plateau-Aware Feature-Guided Augmentation for Imbalance Mitigation and Feature Reduction in Clinical Data"
+      authors: "<strong>Seongae Kang</strong>, Jongseok Kim, Ohyun Jo*"
+      venue: "ACM Symposium on Applied Computing (ACM SAC 2027)"
+      status: "accepted"
+    - title: "FLAIR: Feature-Level AdaptIve Representation Learning"
+      authors: "<strong>Seongae Kang</strong>, Jongseok Kim, Ohyun Jo*"
+      venue: "Joint Int. Conf. on Soft Computing and Intelligent Systems and Int. Symp. on Advanced Intelligent Systems (SCIS &amp; ISIS), 2026"
+    - title: "XAI-Driven Feature Optimization for Single-Cell Localization"
+      authors: "Byunghyuk Youn<sup>†</sup>, Hyejin Shin<sup>†</sup>, <strong>Seongae Kang</strong>, Min Kim, Ohyun Jo*"
+      venue: "IEEE Wireless Communications Letters, 2026"
+
+- group: Preprints and Under Review
+  items:
+    - title: "Title withheld (double-blind review)"
+      authors: "Jongseok Kim, <strong>Seongae Kang</strong>, Ohyun Jo*"
+      venue: "ICLR 2027"
+      status: "under review"
+    - title: "Single-Cell Positioning with Multi-Beam Timing Signatures in Commercial 5G"
+      authors: "Hyunhee Lee<sup>†</sup>, <strong>Seongae Kang</strong><sup>†</sup>, Hyejin Shin, Ohyun Jo*, Juyeop Kim*"
+      venue: "ICASSP 2027"
+      status: "under review"
+    - title: "SC-DeepLoc: Single Cell Deep Localization Using Multiple Beam Timing Signature"
+      authors: "Hyunhee Lee<sup>†</sup>, <strong>Seongae Kang</strong><sup>†</sup>, Hyejin Shin, Ohyun Jo, Juyeop Kim"
+      venue: "IEEE Transactions on Mobile Computing (TMC)"
+      status: "under review"
+    - title: "LeMoF: Level-guided Multimodal Fusion for Heterogeneous Clinical Data"
+      authors: "Jongseok Kim<sup>†</sup>, <strong>Seongae Kang</strong><sup>†</sup>, Jonghwan Shin, Yuhan Lee, Ohyun Jo*"
+      venue: "arXiv:2601.10092, 2026"
+      links:
+        - label: "arXiv"
+          url: "https://arxiv.org/abs/2601.10092"
+        - label: "PDF"
+          url: "/assets/files/lemof.pdf"
+
+- group: Domestic Conferences (Korea)
+  items:
+    - title: "Implementation and Verification of Stop-and-Wait ARQ Based on the End-to-End Neural Protocol Concept"
+      authors: "Seohwi Ha, Songmin Lee, <strong>Seongae Kang</strong>, Ohyun Jo, Juyeop Kim*"
+      venue: "KICS Fall Conference, 2026"
+      award: "Best Paper Award"
+    - title: "XAI-Based Feature Dimensionality Reduction for Biomedical Data"
+      authors: "<strong>Seongae Kang</strong>, Jongseok Kim, Ohyun Jo*"
+      venue: "KIIS Spring Conference, 2026"
+    - title: "Verification of LLM-based Linguistic Interpretability of 5G DMRS Signals"
+      authors: "<strong>Seongae Kang</strong>, Woonggyu Min, Seungyeon Lee, Juyeop Kim, Ohyun Jo*"
+      venue: "KICS Summer Conference, 2025"
+      award: "Best Paper Award"
+      links:
+        - label: "PDF"
+          url: "/assets/files/BEiT.pdf"
