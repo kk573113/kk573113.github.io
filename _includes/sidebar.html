@@ -1,6 +1,15 @@
 {% if page.author_profile or layout.author_profile or page.sidebar %}
   <div class="sidebar sticky">
   {% if page.author_profile or layout.author_profile %}{% include author-profile.html %}{% endif %}
+  {% if page.author_profile or layout.author_profile %}
+  <nav class="side-nav" aria-label="Sections">
+    <ul>
+      {% for link in site.data.navigation.main %}
+      <li><a href="{{ link.url | relative_url }}"{% if link.url contains '.pdf' %} target="_blank"{% endif %}>{{ link.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
   {% if page.sidebar %}
     {% for s in page.sidebar %}
       {% if s.image %}
