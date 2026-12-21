@@ -64,6 +64,12 @@ a:hover   { color: mix(#000, $cv-pine, 25%); text-decoration: underline; }
 }
 .greedy-nav,
 .greedy-nav a { background: #fff; color: $cv-ink; }
+// menu items sit on the left, right after the site title
+.greedy-nav .visible-links {
+  justify-content: flex-start;
+  margin-left: 1.5em;
+}
+.greedy-nav .visible-links li:first-child a { margin-left: 0; }
 .greedy-nav .visible-links a::before {
   content: "";
   position: absolute;
