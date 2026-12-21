@@ -40,7 +40,7 @@
         - label: "PDF"
           url: "/assets/files/lemof.pdf"
 
-- group: Domestic Conferences (Korea)
+- group: Domestic Conferences
   items:
     - title: "Implementation and Verification of Stop-and-Wait ARQ Based on the End-to-End Neural Protocol Concept"
       authors: "Seohwi Ha, Songmin Lee, <strong>Seongae Kang</strong>, Ohyun Jo, Juyeop Kim*"
